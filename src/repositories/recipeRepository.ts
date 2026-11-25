@@ -36,5 +36,21 @@ export const recipeRepository = {
             signal,
             method: 'DELETE'
         })
+    },
+
+    async getTags(signal?: AbortSignal): Promise<string[]> {
+        const response = await httpClient<string[]>(`/recipes/tags`, {
+            signal
+        })
+
+        return response;
+    },
+
+    async getRecipesByTag(tag: string, limit = 10, skip = 0, signal?: AbortSignal): Promise<Recipe[]> {
+        const response = await httpClient<RecipeResponse>(`/recipes/tag/${tag}?limit=${limit}&skip=${skip}`, {
+            signal
+        })
+
+        return response.recipes;
     }
 }
