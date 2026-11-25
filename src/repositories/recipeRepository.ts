@@ -5,13 +5,11 @@ import type { RecipeResponse } from "../types/RecipesResponse";
 export const recipeRepository = {
     async getAll(limit = 10, skip = 0, signal?: AbortSignal): Promise<Recipe[]> {
         const response = await httpClient<RecipeResponse>(`/recipes?limit=${limit}&skip=${skip}`, {signal});
-        console.log(response.recipes);
         return response.recipes;
     },
 
     async getById(id: number, signal?: AbortSignal): Promise<Recipe>{
         const response = await httpClient<Recipe>(`/recipes/${id}`, {signal});
-        console.log(response);
         return response;
     },
 
