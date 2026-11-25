@@ -1,0 +1,42 @@
+import { httpClient } from "../api/httpClient";
+import type { Recipe } from "../types/Recipe";
+import type { RecipeResponse } from "../types/RecipesResponse";
+
+export const recipeRepository = {
+    async getAll(limit = 10, skip = 0, signal?: AbortSignal): Promise<Recipe[]> {
+        const response = await httpClient<RecipeResponse>(`/recipes?limit=${limit}&skip=${skip}`, {signal});
+        console.log(response.recipes);
+        return response.recipes;
+    },
+
+    async getById(id: number, signal?: AbortSignal): Promise<Recipe>{
+        const response = await httpClient<Recipe>(`/recipes/${id}`, {signal});
+        console.log(response);
+        return response;
+    },
+
+    async create(recipe: Recipe, signal?: AbortSignal): Promise<Recipe>{
+        const response = await httpClient<Recipe>(`/recipes/add`, {
+            signal,
+            method: 'POST',
+            body: JSON.stringify(recipe)
+        })
+        return response;
+    },
+
+    async update(id: number, recipe: Recipe, signal?: AbortSignal): Promise<Recipe>{
+        const response = await httpClient<Recipe>(`/recipes/${id}`, {
+            signal,
+            method: 'PUT',
+            body: JSON.stringify(recipe)
+        });
+        return response;
+    },
+
+    async delete(id: number, signal?: AbortSignal) : Promise<void> {
+        await httpClient<void>(`/recipes/${id}`, {
+            signal,
+            method: 'DELETE'
+        })
+    }
+}
