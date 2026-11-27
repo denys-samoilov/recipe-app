@@ -8,7 +8,7 @@ import { usePaginationStore } from '../store/usePaginationStore';
 export function RecipeList() {
   const page = usePaginationStore((s)=> s.page);
   const limit = usePaginationStore((s)=> s.limit);
-  const skip = page*limit;
+  const skip = (page-1)*limit;
 
 
   const {
