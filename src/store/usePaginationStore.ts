@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface PaginationState {
   page: number;
@@ -8,10 +9,19 @@ interface PaginationState {
   prevPage: () => void;
 }
 
-export const usePaginationStore = create<PaginationState>((set) => ({
-  page: 1,
-  limit: 10,
-  setPage: (page) => set({page: page}),
-  nextPage: () => set((state) => ({ page: state.page + 1 })),
-  prevPage: () => set((state) => ({ page: state.page - 1 })),
-}));
+export const usePaginationStore = create<PaginationState>()(persist((set) => ({
+      page: 1,
+      limit: 10,
+      setPage: (page) => set({ page }),
+      nextPage: () => set((state) => ({ page: state.page + 1 })),
+      prevPage: () => set((state) => ({ page: state.page - 1 })),
+    }),
+    {
+      name: 'recipe-pagination-storage',
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ page: state.page }),
+    }
+  ) 
+);
+
+  
