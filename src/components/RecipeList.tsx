@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { recipeRepository } from '../repositories/recipeRepository';
 import { RecipeItem } from './RecipeItem';
 import { usePaginationStore } from '../store/usePaginationStore';
+import { useRecipesQuery } from '../hooks/useRecipesQuery';
+import { useFilterStore } from '../store/useFilterStore';
 
 
 
@@ -10,6 +12,8 @@ export function RecipeList() {
   const limit = usePaginationStore((s)=> s.limit);
   const skip = (page-1)*limit;
 
+  const tag = useFilterStore((s)=> s.tag);
+
 
   const {
     data: recipes = [],
@@ -17,10 +21,7 @@ export function RecipeList() {
     isError,
     error,
     refetch,
-  } = useQuery({
-    queryKey: ['recipes', 'list', { limit, skip }],
-    queryFn: ({ signal }) => recipeRepository.getAll(limit, skip, signal),
-  });
+  } = useRecipesQuery({limit, skip, tag})
 
   if (isPending) {
     return (
