@@ -1,5 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
-import { recipeRepository } from '../repositories/recipeRepository';
 import { RecipeItem } from './RecipeItem';
 import { usePaginationStore } from '../store/usePaginationStore';
 import { useRecipesQuery } from '../hooks/useRecipesQuery';
