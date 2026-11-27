@@ -1,10 +1,19 @@
+import { useRecipesQuery } from "../hooks/useRecipesQuery";
+import { useFilterStore } from "../store/useFilterStore";
 import { usePaginationStore } from "../store/usePaginationStore";
 
 
 
 export function Pagination() {
 
-  const {page, nextPage, prevPage} = usePaginationStore();
+  const {page, nextPage, prevPage, limit} = usePaginationStore();
+  const skip = (page-1)*limit;
+
+  const tag = useFilterStore((s)=> s.tag);
+
+  const{
+    data: recipes = []
+  } = useRecipesQuery({limit, skip, tag})
 
   return (
     <nav aria-label="Task navigation" className="mt-4 pt-3 border-top d-flex justify-content-between align-items-center px-2">
@@ -23,6 +32,7 @@ export function Pagination() {
       <button
         onClick={nextPage}
         className="btn btn-outline-secondary btn-sm px-3"
+        disabled ={recipes.length < limit}
       >
         Next
       </button>
