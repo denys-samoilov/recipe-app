@@ -1,3 +1,4 @@
+import { useFavoriteRecipesStore } from '../store/useFavoriteRecipesStore';
 import type { Recipe } from '../types/Recipe';
 
 interface RecipeItemProps {
@@ -6,6 +7,16 @@ interface RecipeItemProps {
 
 export function RecipeItem({ recipe }: RecipeItemProps) {
   const totalTime = (recipe.prepTimeMinutes ?? 0) + (recipe.cookTimeMinutes ?? 0);
+
+  const isFavorite = useFavoriteRecipesStore((s) => s.recipesId.includes(recipe.id));
+  const addRecipeId = useFavoriteRecipesStore((s) => s.addRecipeId);
+  const removeRecipeId = useFavoriteRecipesStore((s) => s.removeRecipeId);
+
+  const handleFavoriteToggle = () => {
+    isFavorite 
+    ? removeRecipeId(recipe.id)
+    : addRecipeId(recipe.id);
+  }
 
   return (
     <article className="card mb-3 shadow-sm">
@@ -36,6 +47,18 @@ export function RecipeItem({ recipe }: RecipeItemProps) {
             </span>
           ))}
         </div>
+        
+        <button
+          type="button"
+          onClick={handleFavoriteToggle}
+          className={`btn btn-sm mt-3 ${isFavorite ? 'btn-primary' : 'btn-outline-primary'}`}
+          aria-pressed={isFavorite}
+        >
+          {isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}
+        </button>
+
+        
+
         
       </div>
     </article>
