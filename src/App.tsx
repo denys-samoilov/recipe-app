@@ -1,12 +1,14 @@
+import { AppLayout } from "./layouts/AppLayout"
 import { RecipeRoutes } from "./routes/RecipeRoutes"
 
 function App() {
 
   return (
-    <div className="container py-5" style={{ maxWidth: '700px' }}>
-      <h1>Recipe App</h1>
-      <RecipeRoutes/>
-    </div>   
+    <AppLayout>
+      <div className="container py-5" style={{ maxWidth: '700px' }}>
+        <RecipeRoutes/>
+      </div>   
+    </AppLayout>
   )
 }
 

@@ -6,6 +6,7 @@ export function RecipeRoutes(){
         <Routes>
             <Route path='/' element={<Navigate to='/recipes' replace />} />
             <Route path='/recipes' element={<RecipesPage/>} />
+            <Route path='/favorites'></Route>
         </Routes>
     )
 }
