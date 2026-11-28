@@ -17,12 +17,21 @@ export function AppLayout({ children }: AppLayoutProps) {
 
           <nav aria-label="Primary navigation" className="navbar-nav flex-row gap-3 align-items-center">
             <NavLink
-              to="/recipes"
+              end to="/recipes"
               className={({ isActive }) =>
                 `nav-link ${isActive ? 'active fw-semibold text-white' : ''}`
               }
             >
               Recipes
+            </NavLink>
+
+            <NavLink
+              to="/recipes/add"
+              className={({ isActive }) =>
+                `nav-link ${isActive ? 'active fw-semibold text-white' : ''}`
+              }
+            >
+              Add
             </NavLink>
 
             <NavLink
@@ -33,6 +42,8 @@ export function AppLayout({ children }: AppLayoutProps) {
             >
               Favorites
             </NavLink>
+
+            
 
 
             
