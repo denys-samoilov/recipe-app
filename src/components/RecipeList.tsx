@@ -4,6 +4,7 @@ import { useRecipesQuery } from '../hooks/useRecipesQuery';
 import { useUrlRecipeFilters } from '../hooks/useUrlRecipeFilters';
 import { useMemo } from 'react';
 import { useUrlRecipeSort } from '../hooks/useUrlRecipeSort';
+import { sortRecipesByName } from '../utils/sortRecipes';
 
 
 
@@ -25,15 +26,10 @@ export function RecipeList() {
     refetch,
   } = useRecipesQuery({limit, skip, tag})
 
-  const sortedRecipes = useMemo(() => {
-    if (sortBy === 'asc') {
-      return [...recipes].sort((a, b) => a.name.localeCompare(b.name));
-    }
-    if (sortBy === 'desc') {
-      return [...recipes].sort((a, b) => b.name.localeCompare(a.name));
-    }
-    return recipes;
-  }, [recipes, sortBy])
+  const sortedRecipes = useMemo(
+    () => sortRecipesByName(recipes, sortBy),
+    [recipes, sortBy]
+  );
 
 
 
