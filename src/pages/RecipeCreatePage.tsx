@@ -10,6 +10,7 @@ export function RecipeCreatePage(){
 
   const handleCreateRecipe = async (formData: RecipeFormSchema) => {
     const payload = {
+      id: Date.now(),
       name: formData.name,
       cuisine: formData.cuisine,
       prepTimeMinutes: formData.prepTimeMinutes,

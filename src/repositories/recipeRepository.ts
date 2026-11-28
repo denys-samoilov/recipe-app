@@ -20,7 +20,9 @@ export const recipeRepository = {
             method: 'POST',
             body: JSON.stringify(recipe)
         })
-        return response;
+        return {...response, 
+            id: recipe.id
+        };
     },
 
     async update(id: number, recipe: Recipe, signal?: AbortSignal): Promise<Recipe>{

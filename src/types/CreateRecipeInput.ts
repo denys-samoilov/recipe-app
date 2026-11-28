@@ -1,4 +1,5 @@
 export interface CreateRecipeInput {
+  id: number;
   name: string;
   cuisine: string;
   prepTimeMinutes: number;
