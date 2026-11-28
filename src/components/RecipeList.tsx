@@ -4,7 +4,7 @@ import { useRecipesQuery } from '../hooks/useRecipesQuery';
 import { useUrlRecipeFilters } from '../hooks/useUrlRecipeFilters';
 import { useMemo } from 'react';
 import { useUrlRecipeSort } from '../hooks/useUrlRecipeSort';
-import { sortRecipesByName } from '../utils/sortRecipes';
+import { sortRecipesByName } from '../utils/sortRecipesByName';
 
 
 
