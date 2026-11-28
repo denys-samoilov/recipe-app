@@ -1,4 +1,5 @@
 import { httpClient } from "../api/httpClient";
+import type { CreateRecipeInput } from "../types/CreateRecipeInput";
 import type { Recipe } from "../types/Recipe";
 import type { RecipeResponse } from "../types/RecipesResponse";
 
@@ -13,7 +14,7 @@ export const recipeRepository = {
         return response;
     },
 
-    async create(recipe: Recipe, signal?: AbortSignal): Promise<Recipe>{
+    async create(recipe: CreateRecipeInput, signal?: AbortSignal): Promise<Recipe>{
         const response = await httpClient<Recipe>(`/recipes/add`, {
             signal,
             method: 'POST',
