@@ -2,6 +2,8 @@ import { RecipeItem } from './RecipeItem';
 import { usePaginationStore } from '../store/usePaginationStore';
 import { useRecipesQuery } from '../hooks/useRecipesQuery';
 import { useUrlRecipeFilters } from '../hooks/useUrlRecipeFilters';
+import { useMemo } from 'react';
+import { useUrlRecipeSort } from '../hooks/useUrlRecipeSort';
 
 
 
@@ -12,6 +14,8 @@ export function RecipeList() {
 
   const {tag} = useUrlRecipeFilters();
 
+  const {sortBy} = useUrlRecipeSort();
+
 
   const {
     data: recipes = [],
@@ -20,6 +24,21 @@ export function RecipeList() {
     error,
     refetch,
   } = useRecipesQuery({limit, skip, tag})
+
+  const sortedRecipes = useMemo(() => {
+    if (sortBy === 'asc') {
+      return [...recipes].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (sortBy === 'desc') {
+      return [...recipes].sort((a, b) => b.name.localeCompare(a.name));
+    }
+    return recipes;
+  }, [recipes, sortBy])
+
+
+
+
+
 
   if (isPending) {
     return (
@@ -59,7 +78,7 @@ export function RecipeList() {
 
   return (
     <div className="row g-3">
-      {recipes.map((recipe) => (
+      {sortedRecipes.map((recipe) => (
           <RecipeItem key={recipe.id} recipe={recipe} />
       ))}
     </div>
