@@ -6,7 +6,8 @@ export const recipeSchema = z.object({
     prepTimeMinutes: z.number().min(0, "Cannot be less than zero"),
     cookTimeMinutes: z.number().min(0, "Cannot be less than zero"),
     ingredientsText: z.string().trim().min(1, "Field can't be empty"),
-    instructionsText: z.string().trim().min(1, "Field can't be empty") 
+    instructionsText: z.string().trim().min(1, "Field can't be empty"),
+    tagsText: z.string().trim().min(1, "Field can't be empty")
 })
 
 export type RecipeFormSchema = z.infer<typeof recipeSchema>;

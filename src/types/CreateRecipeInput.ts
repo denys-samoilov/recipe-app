@@ -5,4 +5,5 @@ export interface CreateRecipeInput {
   cookTimeMinutes: number;
   ingredients: string[];
   instructions: string[];
+  tags: string[];
 }
