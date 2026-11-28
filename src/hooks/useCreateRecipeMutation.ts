@@ -12,10 +12,7 @@ export function useCreateRecipeMutation() {
     onSuccess: (createdRecipe: Recipe) => {
       queryClient.setQueriesData<Recipe[]>(
         { queryKey: ['recipes', 'list'] },
-        (oldData) => {
-          if (!oldData) return [createdRecipe];
-          return [createdRecipe, ...oldData];
-        }
+        (oldData = []) => [createdRecipe, ...oldData]
       );
     },
   });

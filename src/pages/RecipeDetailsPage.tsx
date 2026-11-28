@@ -14,6 +14,9 @@ export function RecipeDetailsPage() {
     refetch,
   } = useRecipeDetailsQuery(numericId);
 
+
+  
+
   const isFavorite = useFavoriteRecipesStore((s) => s.recipesId.includes(numericId));
   const addRecipeId = useFavoriteRecipesStore((s) => s.addRecipeId);
   const removeRecipeId = useFavoriteRecipesStore((s) => s.removeRecipeId);
