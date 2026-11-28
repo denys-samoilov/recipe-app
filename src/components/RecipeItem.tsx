@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useFavoriteRecipesStore } from '../store/useFavoriteRecipesStore';
 import type { Recipe } from '../types/Recipe';
 
@@ -22,7 +23,9 @@ export function RecipeItem({ recipe }: RecipeItemProps) {
     <article className="card mb-3 shadow-sm">
       <div className="card-body">
         <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-          <h5 className="card-title m-0">{recipe.name}</h5>
+          <h5 className="card-title m-0">
+            <Link to={`/recipes/${recipe.id}`}>{recipe.name}</Link>
+          </h5>
           <div className="d-flex gap-2 flex-shrink-0">
             {recipe.cuisine && (
               <span className="badge bg-light text-dark border">
