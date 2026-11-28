@@ -14,9 +14,8 @@ export function RecipeItem({ recipe }: RecipeItemProps) {
   const removeRecipeId = useFavoriteRecipesStore((s) => s.removeRecipeId);
 
   const handleFavoriteToggle = () => {
-    isFavorite 
-    ? removeRecipeId(recipe.id)
-    : addRecipeId(recipe.id);
+    if (isFavorite) removeRecipeId(recipe.id)
+    else addRecipeId(recipe.id);
   }
 
   return (

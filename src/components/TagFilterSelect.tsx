@@ -21,7 +21,7 @@ export function TagFilterSelect() {
       setPage(1);
     }
   }
-  }, [tag, tags, isPending, isError])
+  }, [tag, tags, isPending, isError, clearTagFromUrl, setPage])
 
   const handleChange = (value: string) => {
     setTagToUrl(value)
