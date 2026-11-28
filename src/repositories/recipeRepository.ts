@@ -43,7 +43,7 @@ export const recipeRepository = {
             signal
         })
 
-        return response;
+        return response.sort();
     },
 
     async getRecipesByTag(tag: string, limit = 10, skip = 0, signal?: AbortSignal): Promise<Recipe[]> {
