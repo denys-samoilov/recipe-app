@@ -1,11 +1,9 @@
-import { useFilterStore } from '../store/useFilterStore';
 import { usePaginationStore } from '../store/usePaginationStore';
 import { useTagFilterQuery } from '../hooks/useTagFilterQuery';
+import { useUrlRecipeFilters } from '../hooks/useUrlRecipeFilters';
+import { useEffect } from 'react';
 
 export function TagFilterSelect() {
-  const tag = useFilterStore((s) => s.tag);
-  const setTag = useFilterStore((s) => s.setTag);
-  const clearTag = useFilterStore((s) => s.clearTag);
   const setPage = usePaginationStore((s) => s.setPage);
 
   const {
@@ -14,13 +12,26 @@ export function TagFilterSelect() {
     isError,
   } = useTagFilterQuery();
 
+  const {tag, setTagToUrl, clearTagFromUrl} = useUrlRecipeFilters();
+
+  useEffect(() => {
+  if (tag && !isPending && !isError) {
+    if (!tags.includes(tag)) {
+      clearTagFromUrl();
+      setPage(1);
+    }
+  }
+  }, [tag, tags, isPending, isError])
+
   const handleChange = (value: string) => {
-    setTag(value);
+    setTagToUrl(value)
+    
     setPage(1); 
   };
 
   const handleReset = () => {
-    clearTag();
+    clearTagFromUrl();
+
     setPage(1);
   };
 

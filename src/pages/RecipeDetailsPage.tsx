@@ -23,7 +23,7 @@ export function RecipeDetailsPage() {
       <div className="container py-4">
         <div className="d-flex align-items-center gap-2 text-secondary">
           <div className="spinner-border spinner-border-sm" role="status" />
-          <span>Завантаження рецепта...</span>
+          <span>Loading recipe...</span>
         </div>
       </div>
     );

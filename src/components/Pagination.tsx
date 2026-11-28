@@ -1,5 +1,5 @@
 import { useRecipesQuery } from "../hooks/useRecipesQuery";
-import { useFilterStore } from "../store/useFilterStore";
+import { useUrlRecipeFilters } from "../hooks/useUrlRecipeFilters";
 import { usePaginationStore } from "../store/usePaginationStore";
 
 
@@ -9,7 +9,7 @@ export function Pagination() {
   const {page, nextPage, prevPage, limit} = usePaginationStore();
   const skip = (page-1)*limit;
 
-  const tag = useFilterStore((s)=> s.tag);
+  const {tag} = useUrlRecipeFilters();
 
   const{
     data: recipes = []
