@@ -6,8 +6,7 @@ export interface RecipesListParams {
   tag?: string;
 }
 
-export const RecipesQuery = {
-  list({ limit, skip, tag }: RecipesListParams) {
+export const RecipesQuery = ({limit, skip, tag} : RecipesListParams) => {
     const normalizedTag = tag?.trim() || undefined;
 
     return {
@@ -19,5 +18,4 @@ export const RecipesQuery = {
           ? recipeRepository.getRecipesByTag(normalizedTag, limit, skip, signal)
           : recipeRepository.getAll(limit, skip, signal),
     };
-  },
 };

@@ -16,12 +16,12 @@ const findClientRecipe = (id: number, queryClient: QueryClient) => {
   return undefined;
 }
 
-export const RecipeDetailsQuery = {
-  all(id: number, queryClient: QueryClient) {
+export const RecipeDetailsQuery = (id: number, queryClient: QueryClient) => {
+   {
     const match = findClientRecipe(id, queryClient);
     return {
       queryKey: ['recipe', id] as const,
       queryFn: ({ signal }: { signal?: AbortSignal }) => match ? match : recipeRepository.getById(id, signal)
     };
-  },
+  }
 };
