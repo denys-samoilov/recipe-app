@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { authRepository } from '../repositories/authRepository';
 import { useAuthStore } from '../store/useAuthStore';
 import { useNavigate } from 'react-router-dom';
+import { useFavoriteRecipesStore } from '../store/useFavoriteRecipesStore';
 
 interface LoginCredentials {
   username: string;
@@ -17,6 +18,7 @@ export function useLoginMutation() {
     onSuccess: (response) => {
       const token = response.accessToken ?? null;
       useAuthStore.getState().setAuth(response, token);
+      useFavoriteRecipesStore.getState().setUserId(response.id);
       navigate('/');
     },
   });
