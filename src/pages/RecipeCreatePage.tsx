@@ -31,6 +31,9 @@ export function RecipeCreatePage(){
   };
 
   return (
-    <CreateRecipeForm onSubmit={handleCreateRecipe}/>  
+    <CreateRecipeForm 
+      onSubmit={handleCreateRecipe}
+      isPending={createRecipeMutation.isPending}
+    />  
   );
 }

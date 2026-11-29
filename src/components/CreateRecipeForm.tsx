@@ -5,6 +5,7 @@ import { recipeSchema, type RecipeFormSchema } from '../schemas/recipeSchema';
 
 export type CreateRecipeFormProps = {
   onSubmit: (data: RecipeFormSchema) => Promise<void> | void;
+  isPending: boolean;
 };
 
 const DEFAULT_VALUES: RecipeFormSchema = {
@@ -17,14 +18,14 @@ const DEFAULT_VALUES: RecipeFormSchema = {
   tagsText: ''
 };
 
-export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
+export function CreateRecipeForm({ onSubmit, isPending }: CreateRecipeFormProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<RecipeFormSchema>({
     resolver: zodResolver(recipeSchema),
     defaultValues: DEFAULT_VALUES,
@@ -60,7 +61,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
               id="recipe-name-input"
               type="text"
               className={`form-control ${errors.name ? 'is-invalid' : ''}`}
-              disabled={isSubmitting}
+              disabled={isPending}
               {...register('name')}
             />
             {errors.name && (
@@ -76,7 +77,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
               id="recipe-cuisine-input"
               type="text"
               className={`form-control ${errors.cuisine ? 'is-invalid' : ''}`}
-              disabled={isSubmitting}
+              disabled={isPending}
               {...register('cuisine')}
             />
             {errors.cuisine && (
@@ -94,7 +95,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
                 type="number"
                 min={0}
                 className={`form-control ${errors.prepTimeMinutes ? 'is-invalid' : ''}`}
-                disabled={isSubmitting}
+                disabled={isPending}
                 {...register('prepTimeMinutes', { valueAsNumber: true })}
               />
               {errors.prepTimeMinutes && (
@@ -111,7 +112,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
                 type="number"
                 min={0}
                 className={`form-control ${errors.cookTimeMinutes ? 'is-invalid' : ''}`}
-                disabled={isSubmitting}
+                disabled={isPending}
                 {...register('cookTimeMinutes', { valueAsNumber: true })}
               />
               {errors.cookTimeMinutes && (
@@ -128,7 +129,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
               id="recipe-ingredients-input"
               rows={3}
               className={`form-control ${errors.ingredientsText ? 'is-invalid' : ''}`}
-              disabled={isSubmitting}
+              disabled={isPending}
               {...register('ingredientsText')}
             />
             {errors.ingredientsText && (
@@ -144,7 +145,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
               id="recipe-instructions-input"
               rows={3}
               className={`form-control ${errors.instructionsText ? 'is-invalid' : ''}`}
-              disabled={isSubmitting}
+              disabled={isPending}
               {...register('instructionsText')}
             />
             {errors.instructionsText && (
@@ -160,7 +161,7 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
     type="text"
     placeholder="e.g. Italian, Quick, Dinner"
     className={`form-control ${errors.tagsText ? 'is-invalid' : ''}`}
-    disabled={isSubmitting}
+    disabled={isPending}
     {...register('tagsText')}
   />
   {errors.tagsText && (
@@ -173,9 +174,9 @@ export function CreateRecipeForm({ onSubmit }: CreateRecipeFormProps) {
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={isSubmitting}
+              disabled={isPending}
             >
-              {isSubmitting ? 'Saving...' : 'Create Recipe'}
+              {isPending ? 'Saving...' : 'Create Recipe'}
             </button>
           </div>
         </form>
