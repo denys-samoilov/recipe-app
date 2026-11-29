@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Recipe App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page web application for browsing recipes, creating recipes, authenticating users, managing a user-specific list of favorite recipes, and navigating protected routes.
 
-Currently, two official plugins are available:
+## Subject Area
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A recipe catalog featuring detailed dish views (ingredients, step-by-step instructions, preparation and cooking time, calories, tags, cuisine, and difficulty level), filtering by tags, sorting by name, user authentication, and a personal favorites list (`favorites`) scoped to the active user's ID.
 
-## React Compiler
+## Launch Instructions 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Install Dependencies
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Add .env file
+Rename .env.example file to `.env` and paste link to API
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. Run Application
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Deployed Version
+
+- **Live Demo:** https://recipe-app-six-delta-90.vercel.app
+
+## Architecture
+
+This application using type-first architecture, where each element is separated depending on its type.
+
+### Project Structure
 
 ```
+src/
+├── api/            # HTTP-client for sending HTTP requests
+├── components/     # UI-components
+├── hooks/          # custom hooks
+├── layouts/        # layout for header
+├── pages/          # pages built from components
+├── queries/        # query-hooks for server state
+├── repositories/   # repositories for API-endpoints
+├── routes/         # routes config
+├── schemas/        # zod schema validations
+├── store/          # client state stores
+├── types/          # types of data
+└── utils/          # supporting functions
+```
+
+## Client and Server states
+
+### Client state
+Client state includes data which stores client data in browser. Client state is described in `/store` folder using `Zustand`
+
+### Server state
+Server state includes data which belongs to server and external APIs. Server state is described in `/queries` folder using `TanStack Queries`
