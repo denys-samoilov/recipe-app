@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 interface FavoriteRecipesState {
   userId: number | null;
   recipesId: number[];
-  setUserId: (userId: number | undefined) => void;
+  setUserId: (userId: number | null) => void;
   addRecipeId: (recipeId: number) => void;
   removeRecipeId: (recipeId: number) => void;
   clearRecipesId: () => void;
@@ -17,7 +17,7 @@ export const useFavoriteRecipesStore = create<FavoriteRecipesState>()(
       userId: null,
 
       setUserId: (userId) => set((state) => ({userId,
-        recipesId: state.userId !== null && state.userId !== userId ? [] : state.recipesId})),
+        recipesId: userId !== null && state.userId !== userId ? [] : state.recipesId})),
       
       addRecipeId: (recipeId) =>
         set((state) => ({

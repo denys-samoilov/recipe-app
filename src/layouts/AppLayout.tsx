@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
+import { useAuthStore } from '../store/useAuthStore';
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -8,6 +9,9 @@ interface AppLayoutProps {
 
 
 export function AppLayout({ children }: AppLayoutProps) {
+
+  const user = useAuthStore((s) => s.user);
+
   return (
     <div className="min-vh-100 d-flex flex-column">
       <header className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
@@ -42,6 +46,15 @@ export function AppLayout({ children }: AppLayoutProps) {
               }
             >
               Favorites
+            </NavLink>
+
+            <NavLink
+              to="/login"
+              className={({ isActive }) =>
+                `nav-link ${isActive ? 'active fw-semibold text-white' : ''}`
+              }
+            >
+              {!user? 'Log in' : 'Sign out'}
             </NavLink>
 
             <ThemeToggleButton/>
