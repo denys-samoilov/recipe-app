@@ -71,6 +71,12 @@ export function RecipeDetailsPage() {
           ← Back to list
         </Link>
       </div>
+      <img
+        src={recipe.image}
+        alt={recipe.name}
+        className="card-img-top"
+        style={{ maxHeight: 360, objectFit: 'cover' }}
+      />
 
       <article className="card shadow-sm">
         <div className="card-body">
