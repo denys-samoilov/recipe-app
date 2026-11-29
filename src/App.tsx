@@ -1,7 +1,9 @@
+import { useApplyTheme } from "./hooks/useApplyTheme"
 import { AppLayout } from "./layouts/AppLayout"
 import { RecipeRoutes } from "./routes/RecipeRoutes"
 
 function App() {
+  useApplyTheme()
 
   return (
     <AppLayout>

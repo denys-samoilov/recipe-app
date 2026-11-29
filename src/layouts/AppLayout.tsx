@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { ThemeToggleButton } from '../components/ThemeToggleButton';
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -42,6 +43,8 @@ export function AppLayout({ children }: AppLayoutProps) {
             >
               Favorites
             </NavLink>
+
+            <ThemeToggleButton/>
 
             
 
