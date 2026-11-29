@@ -1,6 +1,6 @@
 # Recipe App
 
-A single-page web application for browsing recipes, creating recipes, authenticating users, managing a user-specific list of favorite recipes, and navigating protected routes.
+A single-page web application for browsing recipes, creating recipes, authenticating users, managing a user-specific list of favorite recipes, theme swap and navigating protected routes.
 
 ## Subject Area
 
@@ -15,7 +15,7 @@ npm install
 ```
 
 ### 2. Add .env file
-Rename .env.example file to `.env` and paste link to API
+Rename `.env.example` file to `.env` and paste base URL to `dummyjson` API
 
 ### 3. Run Application
 ```bash
