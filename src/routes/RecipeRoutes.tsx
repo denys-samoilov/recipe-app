@@ -3,6 +3,7 @@ import { RecipesPage } from '../pages/RecipesPage';
 import { RecipeDetailsPage } from '../pages/RecipeDetailsPage';
 import { RecipeCreatePage } from '../pages/RecipeCreatePage';
 import { FavoritesPage } from '../pages/FavoritesPage';
+import { LoginPage } from '../pages/LoginPage';
 
 export function RecipeRoutes(){
     return(
@@ -12,6 +13,7 @@ export function RecipeRoutes(){
             <Route path='/recipes/add' element={<RecipeCreatePage/>} />
             <Route path='/recipes/:id' element={<RecipeDetailsPage/>}/>
             <Route path='/favorites' element={<FavoritesPage/>}/>
+            <Route path='/login' element={<LoginPage/>}/>
         </Routes>
     )
 }
