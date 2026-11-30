@@ -22,6 +22,15 @@ Rename `.env.example` file to `.env` and in field `VITE_API_URL` paste link to D
 npm run dev
 ```
 
+### 4. Logging In
+
+For logging in, use any valid `username` and `password` from the DummyJSON `auth` API
+
+Examples:
+
+- **Username:** `emilys` | **Password:** `emilyspass`
+- **Username:** `michaelw` | **Password:** `michaelwpass`
+
 ## Deployed Version
 
 - **Live Demo:** https://recipe-app-six-delta-90.vercel.app
