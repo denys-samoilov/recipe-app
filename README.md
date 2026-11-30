@@ -15,7 +15,7 @@ npm install
 ```
 
 ### 2. Add .env file
-Rename `.env.example` file to `.env` and paste base URL to `dummyjson` API
+Rename `.env.example` file to `.env` and in field `VITE_API_URL` paste link to DUMMYJSON API, `https://dummyjson.com/`
 
 ### 3. Run Application
 ```bash
